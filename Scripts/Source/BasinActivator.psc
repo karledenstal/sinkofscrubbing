@@ -20,6 +20,7 @@ String RACE_MENU = "RaceSex Menu"
 Event OnActivate(ObjectReference akActionRef)
 	bool isDnBInstalled = IsPluginInstalled("Dirt and Blood - Dynamic Visuals.esp")
 	bool isKICInstalled = IsPluginInstalled("Keep It Clean.esp")
+	bool isBiSRInstalled = IsPluginInstalled("Bathing in Skyrim.esp")
 
 	self.RegisterForMenu(RACE_MENU)
 	If akActionRef == PlayerRef
@@ -33,7 +34,9 @@ Event OnActivate(ObjectReference akActionRef)
 			IsGrooming = True
 			ShowRaceMenu()
 		ElseIf Button == 1			
-			If isDnBInstalled
+			If isBiSRInstalled
+				CleanYourselfBathingInSkyrim()
+			ElseIf isDnBInstalled
 				Debug.Notification("Dirt and Blood is installed")
 				CleanYourselfDirtAndBlood()
 			EndIf
@@ -43,7 +46,7 @@ Event OnActivate(ObjectReference akActionRef)
 				CleanYourselfKeepItClean()
 			EndIf
 
-			If !isKICInstalled && !isDnBInstalled
+			If !isKICInstalled && !isDnBInstalled && !isBiSRInstalled
 				CleanYourself()
 			EndIf
 
@@ -54,6 +57,19 @@ Event OnActivate(ObjectReference akActionRef)
 		EndIf
 	EndIf
 EndEvent
+
+Function CleanYourselfBathingInSkyrim()
+	Int BiSEventID = ModEvent.Create("BiS_WashActor")
+	If BiSEventID
+		ModEvent.PushForm(BiSEventID, PlayerRef)
+		ModEvent.PushForm(BiSEventID, None)
+		ModEvent.PushBool(BiSEventID, False)
+		ModEvent.PushBool(BiSEventID, False)
+		ModEvent.PushBool(BiSEventID, False)
+		ModEvent.PushBool(BiSEventID, False)
+		ModEvent.Send(BiSEventID)
+	EndIf
+EndFunction
 
 Event OnMenuClose(String menuName)
 	If menuName == RACE_MENU && IsGrooming

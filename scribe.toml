@@ -2,21 +2,19 @@
 # Place this file in your workspace root directory
 
 name = "Sink of Scrubbing"
-mods = "/home/k2/Games/Amethyst/Skyrim Special Edition/mods"
 game = "sse"
-scripts = "/home/k2/Games/Amethyst/Skyrim Special Edition/Root_Folder/Data/Scripts/Source"
 
 # Path to the papyrus compiler executable
 # Default: bundled compiler at ~/.scribe/bin/papyrus
 # Can also be an absolute path or use placeholders
 compiler = "/home/k2/.scribe/bin/papyrus"
 
+# Optional: customize source and output directories (relative to workspace root)
+sourceDir = "./Scripts/Source"
+outputDir = "./Scripts"
+
 # Define your dependencies here
 # Use {mods}, {scripts}, {game}, or {name} as placeholders
 [dependencies]
 papyrusutil = "{mods}/PapyrusUtil AE SE - Scripting Utility Functions/Scripts/Source"
 bisr = "{mods}/Bathing in Skyrim - Renewed - Bathing in Skyrim/Source/Scripts"
-
-# Optional: customize source and output directories (relative to workspace root)
-sourceDir = "./Scripts/Source"
-outputDir = "/home/k2/modding/sinkofscrubbing/Scripts"

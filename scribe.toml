@@ -2,7 +2,7 @@
 # Place this file in your workspace root directory
 
 name = "Sink of Scrubbing"
-version = "0.2.0"
+version = "0.2.1"
 game = "sse"
 
 # Path to the papyrus compiler executable

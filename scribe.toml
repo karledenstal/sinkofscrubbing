@@ -2,6 +2,7 @@
 # Place this file in your workspace root directory
 
 name = "Sink of Scrubbing"
+version = "0.2.0"
 game = "sse"
 
 # Path to the papyrus compiler executable
@@ -12,7 +13,6 @@ compiler = "/home/k2/.scribe/bin/papyrus"
 # Optional: customize source and output directories (relative to workspace root)
 sourceDir = "./Scripts/Source"
 outputDir = "./Scripts"
-version = "0.2.0"
 
 # Define your dependencies here
 # Use {mods}, {scripts}, {game}, or {name} as placeholders
